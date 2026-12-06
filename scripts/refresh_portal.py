@@ -4,8 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
 PORTAL = ROOT / "research-web"
 PLAN = ".ai-progress/workstreams/foundation/plans/research-cycle/v001.json"
 
@@ -22,13 +24,38 @@ def write(path, value):
     temp.replace(target)
 
 
-def main():
-    plan = load(PLAN)
+def results_projection():
     results = load("docs/evidence/historical-results.json")
     for row in results["baselines"]:
         source = ROOT / row["provenance"]["source_ref"]
         if hashlib.sha256(source.read_bytes()).hexdigest() != row["provenance"]["source_sha256"]:
             raise ValueError("Historical report changed: audit before refreshing its projection")
+    from scripts.import_baseline_milestone import EVIDENCE, MODELS, findings
+    if not (ROOT/EVIDENCE).is_file():
+        return results
+    bundle=load(EVIDENCE); source_sha=hashlib.sha256((ROOT/EVIDENCE).read_bytes()).hexdigest()
+    results['formal_baseline'] = dict(snapshot=bundle['snapshot'], completed=len(bundle['results']),
+        total=bundle['total_jobs'], unfinished=bundle['unfinished'], findings=findings(bundle))
+    for row in bundle['results']:
+        results['baselines'].append(dict(id='formal-'+row['job'],order=len(results['baselines'])+1,
+            model=MODELS[row['model']],family='classical',dataset_id=row['task'],split='test',
+            objective='sequence_classification',status='formal_return_verified',
+            metrics=dict(test_accuracy=f"{row['test']['accuracy']:.2%}",
+                         validation_accuracy=f"{row['validation']['accuracy']:.2%}"),
+            seed_protocol=f"seed {row['seed']} · {row['epochs']} epochs · 测试样本 {row['test']['samples']}",
+            evidence_tier='formal_single_seed',claim_ceiling='只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。',
+            provenance=dict(source_ref=EVIDENCE.as_posix(),source_sha256=source_sha,
+                source_revision=row['source_revision'],executed_revision=None,
+                returned_summary_sha256=row['summary_sha256'])))
+    return results
+
+
+def refresh_results():
+    write("apps/experiment-results/data.json", results_projection())
+
+
+def main():
+    plan = load(PLAN)
     apps = [
         ("overview", "research-system-orchestrator", "研究总览", "当前研究问题、已知证据与优先下一步"),
         ("plan", "workflow-plan-manager", "计划与进度", "稳定步骤、完成条件、证据和单一下一步"),
@@ -50,7 +77,7 @@ def main():
         (PORTAL / f"apps/{app_id}/index.html").write_text(html, encoding="utf-8")
     write("registry.json", registry)
     write("apps/plan/data.json", {"plan": plan, "source": PLAN})
-    write("apps/experiment-results/data.json", results)
+    refresh_results()
     docs = {"overview": ["docs/audits/recovery-20261021.md", "docs/research-plan.md"],
             "qualification": ["docs/data-and-literature-readiness.md", "docs/dataset-qualification-v3.md", "docs/baselines/candidate-inventory.md", "docs/baselines/recent-screen.md", "docs/baselines/strong-source-integration.md", "docs/data-use-boundaries.md", "docs/case-study-plan.md", "docs/pathfinder-source-audit.md"],
             "research-notes": ["docs/research-log/README.md", "docs/research-log/20261021-date-only-foundation-audit.md"],

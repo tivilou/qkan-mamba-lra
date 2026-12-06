@@ -339,10 +339,11 @@ def main(argv=None):
     start.add_argument('--graph-from', type=Path, help='Already audited native BF16 Graph diagnostic Suite')
     start.add_argument('--output', type=Path); start.add_argument('--prepare-only', action='store_true')
     start.add_argument('--gpu', default='0')
-    for name in ('resume', 'watch', 'upload'):
+    for name in ('resume', 'watch', 'upload', 'snapshot'):
         sub = subs.add_parser(name)
         sub.add_argument('--suite', type=Path, required=True)
         if name == 'watch': sub.add_argument('--once', action='store_true')
+        if name == 'snapshot': sub.add_argument('--retry', help='Retry an existing snapshot run ID')
     subs.choices['resume'].add_argument('--task-order', choices=('manifest', 'retrieval-last','fastest-first'),
         help='Use manifest, Retrieval last, or reviewed fastest remaining first; retain recorded choice on resume')
     subs.choices['resume'].add_argument('--mega-policy',choices=('fft-tail-bf16','original'),
@@ -369,6 +370,11 @@ def main(argv=None):
             command = start_command(args, root, suite)
             return supervise(root, suite, command, display_module(), args.interval, args.display, not args.prepare_only)
         suite = confined_suite(root, args.suite)
+        if args.operation == 'snapshot':
+            checkout = Path(__file__).resolve().parents[1]
+            sys.path.insert(0, str(checkout))
+            from experiments.baseline_delivery.milestone import snapshot
+            return snapshot(root, suite, args.retry)
         if args.operation == '_dispatch-queue': return dispatch_queue(root, suite)
         if args.operation == 'watch':
             ui = display_module(); dashboard = ui['Dashboard'](root, suite); terminal = ui['Terminal'](args.display)

@@ -68,17 +68,21 @@ function reader(documents) {
   outer.append(index, detail); return outer;
 }
 function results(bundle) {
-  content.append(element('p', '历史初测：当前可取得的是 GitHub 报告，原运行 JSON、权重和轨迹未找回。没有新增 QKAN-Mamba 正式比较；无已登记的量子基线结果。', 'notice'));
+  const formal = bundle.formal_baseline;
+  content.append(element('p', formal
+    ? `正式 Baseline：已核验回传 ${formal.completed}/${formal.total} 项。历史初测另列，单 seed 结果不代表重复实验结论。`
+    : '正式 Baseline 尚无已核验回传；下表保留历史初测，原运行 JSON、权重和轨迹未找回。', 'notice'));
   const filters = element('div', undefined, 'filters'); const label = element('label', '数据集 '); const select = element('select'); select.setAttribute('aria-label', '筛选数据集');
   const all = element('option', '全部数据集'); all.value = ''; select.append(all);
   bundle.datasets.forEach(d => { const option = element('option', d.name); option.value = d.id; select.append(option); }); label.append(select); filters.append(label); content.append(filters);
   const tables = element('div'); content.append(tables);
   const columns = [
-    {id:'model',label:'模型',width:165,help:'运行所使用的模型名称。当前仅有纯 Mamba 历史初测。'},
+    {id:'model',label:'模型',width:165,help:'运行所使用的模型名称。'},
     {id:'family',label:'类型',width:115,help:'classical、quantum 或 hybrid 模型类型；类型本身不表示优势。'},
     {id:'dataset_id',label:'数据集',width:130,help:'任务命名空间；不同数据处理版本不能直接混合比较。'},
-    {id:'status',label:'状态',width:145,help:'historical 表示旧初测，not_completed 表示尚无完成结果。'},
+    {id:'status',label:'状态',width:170,get:r=>({historical:'历史初测',not_completed:'尚无完成结果',formal_return_verified:'正式 · 已核验回传'})[r.status]||r.status,help:'区分历史初测、正式已回传与尚无结果。'},
     {id:'test_accuracy',label:'Test Acc ↑',width:145,type:'metric',get:r=>r.metrics.test_accuracy,help:'报告所载测试集分类准确率，单位百分比，越高越好；未完成为未提供。'},
+    {id:'validation_accuracy',label:'Val Acc ↑',width:145,type:'metric',get:r=>r.metrics.validation_accuracy,help:'最佳模型对应的验证准确率，历史记录未提供则留空。'},
     {id:'seed_protocol',label:'运行协议',width:310,help:'报告可证实的轮数、种子及原件可得性；未提供不做推断。'},
     {id:'provenance',label:'证据来源',width:410,get:r=>r.provenance.source_ref+' · SHA-256 '+r.provenance.source_sha256,help:'原始报告路径及其完整 SHA-256；仅证明报告来源，不固定实际执行代码版本。'},
     {id:'claim_ceiling',label:'结论边界',width:320,help:'当前证据允许表达的最高结论，不能由单次初测推导机制或量子优势。'}];
@@ -91,6 +95,12 @@ function results(bundle) {
     ], bundle.datasets.filter(d=>!select.value || d.id===select.value).flatMap(d=>d.rows), '暂无已登记的正式 Idea 结果。QKAN 门控仍是待验证候选。'));
     tables.append(table('02 / Baseline', columns, bundle.baselines.filter(r=>!select.value || r.dataset_id===select.value), '当前筛选下没有基线记录。'));
   }; select.addEventListener('change', render); render();
+  if (formal) {
+    const analysis = element('section',undefined,'table-section'); analysis.append(element('h2','Baseline 结果摘要'));
+    const list = element('ul'); formal.findings.forEach(line=>list.append(element('li',line))); analysis.append(list);
+    if (formal.unfinished.length) analysis.append(element('p','尚无正式结果：'+formal.unfinished.join('、')));
+    content.append(analysis);
+  }
   const section = element('section', undefined, 'table-section'); section.id = 'case-study'; section.append(element('h2', '03 / Case Study'), element('p', 'unavailable · trace_incomplete · provenance_incomplete', 'notice'), element('p', bundle.extensions.find(e=>e.id==='case-study').data.reason));
   section.append(element('p', '预先固定样本、真实采集关键表示、通过结构与语义及同样本重放检查后，才展示新实验轨迹。历史缺失内容不会补造。', 'small'));
   const report = element('a', '查看原始历史报告（Markdown）'); report.href = 'historical-report.md'; section.append(report); content.append(section);
