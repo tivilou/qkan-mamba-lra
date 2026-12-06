@@ -6,7 +6,7 @@ Complete the baseline roster with latest-state recovery and measured optional ac
 
 ## Current State
 
-- 2026-12-06: Owner authorizes graceful pause and milestone return before finishing remaining tasks. Latest screenshot shows 23/25 computed, S5 Retrieval running and MEGA Retrieval queued; not an audited results inventory. Authenticated exchange had no full Suite or milestone results at inspection. Added `experiment.py snapshot`: verified supervisor-only signal, wait for locks/checkpoint, immutable staged artifacts, existing chunk/receipt transport with retry and unchanged resume. Owner importer independently checks formal summary/config/trace receipts, produces compact Git evidence plus the existing Baseline portal table and protocol-matched single-seed descriptions. No fabricated numbers. Runtime pause, real transfer, GitHub metrics publication and formal row import pending collaborator receipt.
+- 2026-12-07: Verified collaborator milestone `mamba-fused-formal-20261124T061405Z-b57105a1--04eea9863480`, final receipt SHA43474cfb81fc50595fa4e0124b49fbd57cfc7ce829015c9a9135fc69ee35e78c (2026-12-06 22:35 UTC+8), 284 verified objects totaling 675259734 bytes. 23/25 formal summaries pass receipt/config/trace checks, all seed42; 5 models per non-Retrieval task, 3 on Retrieval. S5 Retrieval paused with returned full-state Step5331 and verified pointer/receipt binding; MEGA Retrieval pending at snapshot. Compact reviewed metrics and 23 formal Baseline rows imported; HTTP200 portal projection verified and historical rows preserved. Scientific scores live in docs/evidence/baseline-milestone.json. No training operation on this turn; live state after snapshot not inferred.
 
 - 2026-11-28 USER AUTHORIZED FASTEST-FIRST CONTINUATION: unified `resume --task-order fastest-first` uses verified14job remaining-cost order, supersedes Retrieval-last priority. New bound runtime-order JSON checks source manifest/14config hashes; private manifest/status views skip original-validator-confirmed completed summaries even after transportfailed status, never restart completed MEGA Text. Original workers/policy/checkpoints unchanged; Dashboard shows same cross-pending/paused order. Ordinaryresume retains persisted choice; retrieval-last/manifest explicit scheduler rollback.45focused stdlib checks passed, no owner model/GPUrun. Collaborator command docs/baselines/experiment.md; actual native queue restart pending. Package .runtime/fastest-queue-20261128.
 
@@ -26,7 +26,7 @@ Complete the baseline roster with latest-state recovery and measured optional ac
 
 ## Next Action
 
-Collaborator executes snapshot command in docs/baselines/milestone-return.md and sends verified Snapshot ID. Owner imports the returned evidence, reviews available comparisons, publishes the compact result/portal files to GitHub, and reports what remains missing. Do not resume automatically; subsequent normal resume preserves latest checkpoint and fastest-first order.
+Review the returned single-seed Baseline results. Formal training is not automatically resumed by import; if explicitly resumed, retain S5 Retrieval Step5331 or a newer verified full checkpoint and the fastest-first policy. Add S5 and MEGA Retrieval results only on verified completion.
 
 ## Evidence / Recovery
 
