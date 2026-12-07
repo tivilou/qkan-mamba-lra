@@ -1,0 +1,752 @@
+{
+  "schema_version": "experiment-results-workbench.data.v1",
+  "generated_at": "2026-10-21",
+  "datasets": [
+    {
+      "id": "listops",
+      "name": "ListOps",
+      "status": "qualification_pending",
+      "description": "任务选定；历史数据文件曾存在，替代服务器尚未恢复；正式协议待冻结",
+      "rows": []
+    },
+    {
+      "id": "text",
+      "name": "Text / IMDB",
+      "status": "qualification_pending",
+      "description": "任务选定；历史数据文件曾存在，替代服务器尚未恢复；正式协议待冻结",
+      "rows": []
+    },
+    {
+      "id": "image",
+      "name": "Image / CIFAR-10",
+      "status": "qualification_pending",
+      "description": "任务选定；历史数据文件曾存在，替代服务器尚未恢复；正式协议待冻结",
+      "rows": []
+    },
+    {
+      "id": "pathfinder",
+      "name": "Pathfinder",
+      "status": "qualification_pending",
+      "description": "任务选定；历史数据文件曾存在，替代服务器尚未恢复；正式协议待冻结",
+      "rows": []
+    },
+    {
+      "id": "retrieval",
+      "name": "Retrieval",
+      "status": "qualification_pending",
+      "description": "任务选定；历史数据文件曾存在，替代服务器尚未恢复；正式协议待冻结",
+      "rows": []
+    }
+  ],
+  "baselines": [
+    {
+      "id": "historical-mamba-listops",
+      "order": 1,
+      "model": "Mamba-only",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "historical",
+      "metrics": {
+        "test_accuracy": "37.45%"
+      },
+      "seed_protocol": "15 epochs；仅报告，seed未提供",
+      "configuration": "4 layers / d_model=128；执行版本未独立固定",
+      "evidence_tier": "historical_report_only",
+      "claim_ceiling": "仅历史初测；不建立正式复现、机制归因或量子优势结论",
+      "provenance": {
+        "source_ref": "docs/text_task_pilot_results.md",
+        "source_sha256": "69891de712baacc7499c360dc327f480639d958e925f3e87ec3a16f2185e0673",
+        "source_revision": "74acc3d7f389ff4930d03d06c0118a1e5dce3aff",
+        "executed_revision": null,
+        "artifact_status": "report_available_original_run_not_recovered",
+        "hash_scope": "exact Git report bytes, LF line endings"
+      }
+    },
+    {
+      "id": "historical-mamba-text",
+      "order": 2,
+      "model": "Mamba-only",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "historical",
+      "metrics": {
+        "test_accuracy": "51.62%"
+      },
+      "seed_protocol": "20 epochs；报告数值；精确JSON原件待找回",
+      "configuration": "4 layers / d_model=128；执行版本未独立固定",
+      "evidence_tier": "historical_report_only",
+      "claim_ceiling": "仅历史初测；不建立正式复现、机制归因或量子优势结论",
+      "provenance": {
+        "source_ref": "docs/text_task_pilot_results.md",
+        "source_sha256": "69891de712baacc7499c360dc327f480639d958e925f3e87ec3a16f2185e0673",
+        "source_revision": "74acc3d7f389ff4930d03d06c0118a1e5dce3aff",
+        "executed_revision": null,
+        "artifact_status": "report_available_original_run_not_recovered",
+        "hash_scope": "exact Git report bytes, LF line endings"
+      }
+    },
+    {
+      "id": "historical-mamba-image",
+      "order": 3,
+      "model": "Mamba-only",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "historical",
+      "metrics": {
+        "test_accuracy": "63.41%"
+      },
+      "seed_protocol": "15 epochs；仅报告，seed未提供",
+      "configuration": "4 layers / d_model=128；执行版本未独立固定",
+      "evidence_tier": "historical_report_only",
+      "claim_ceiling": "仅历史初测；不建立正式复现、机制归因或量子优势结论",
+      "provenance": {
+        "source_ref": "docs/text_task_pilot_results.md",
+        "source_sha256": "69891de712baacc7499c360dc327f480639d958e925f3e87ec3a16f2185e0673",
+        "source_revision": "74acc3d7f389ff4930d03d06c0118a1e5dce3aff",
+        "executed_revision": null,
+        "artifact_status": "report_available_original_run_not_recovered",
+        "hash_scope": "exact Git report bytes, LF line endings"
+      }
+    },
+    {
+      "id": "historical-mamba-pathfinder",
+      "order": 4,
+      "model": "Mamba-only",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "historical",
+      "metrics": {
+        "test_accuracy": "49.75%"
+      },
+      "seed_protocol": "15 epochs；仅报告，seed未提供",
+      "configuration": "4 layers / d_model=128；执行版本未独立固定",
+      "evidence_tier": "historical_report_only",
+      "claim_ceiling": "仅历史初测；不建立正式复现、机制归因或量子优势结论",
+      "provenance": {
+        "source_ref": "docs/text_task_pilot_results.md",
+        "source_sha256": "69891de712baacc7499c360dc327f480639d958e925f3e87ec3a16f2185e0673",
+        "source_revision": "74acc3d7f389ff4930d03d06c0118a1e5dce3aff",
+        "executed_revision": null,
+        "artifact_status": "report_available_original_run_not_recovered",
+        "hash_scope": "exact Git report bytes, LF line endings"
+      }
+    },
+    {
+      "id": "historical-mamba-retrieval",
+      "order": 5,
+      "model": "Mamba-only",
+      "family": "classical",
+      "dataset_id": "retrieval",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "not_completed",
+      "metrics": {
+        "test_accuracy": null
+      },
+      "seed_protocol": "报告注明未完成",
+      "configuration": "4 layers / d_model=128；执行版本未独立固定",
+      "evidence_tier": "historical_report_only",
+      "claim_ceiling": "仅历史初测；不建立正式复现、机制归因或量子优势结论",
+      "provenance": {
+        "source_ref": "docs/text_task_pilot_results.md",
+        "source_sha256": "69891de712baacc7499c360dc327f480639d958e925f3e87ec3a16f2185e0673",
+        "source_revision": "74acc3d7f389ff4930d03d06c0118a1e5dce3aff",
+        "executed_revision": null,
+        "artifact_status": "report_available_original_run_not_recovered",
+        "hash_scope": "exact Git report bytes, LF line endings"
+      }
+    },
+    {
+      "id": "formal-transformer-listops-s42",
+      "order": 6,
+      "model": "Transformer",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "39.25%",
+        "validation_accuracy": "39.30%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 2000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "9a147cd70cedf1511de89d0381dfbdabac3274f2",
+        "executed_revision": null,
+        "returned_summary_sha256": "9f7d3a09791e8104dd4c3106fee595334594953cb3c2e4ff996f5f0331c6ff7b"
+      }
+    },
+    {
+      "id": "formal-transformer-text-s42",
+      "order": 7,
+      "model": "Transformer",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "64.40%",
+        "validation_accuracy": "65.94%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 25000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "9a147cd70cedf1511de89d0381dfbdabac3274f2",
+        "executed_revision": null,
+        "returned_summary_sha256": "4100bc2f706cbdafa4ec7a3ac7b40d70ea5796af273401d3b05ee062bcf31877"
+      }
+    },
+    {
+      "id": "formal-transformer-retrieval-s42",
+      "order": 8,
+      "model": "Transformer",
+      "family": "classical",
+      "dataset_id": "retrieval",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "66.42%",
+        "validation_accuracy": "66.41%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 1724",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "a3569140d43b56cae30bd42db8e604db252f5e50",
+        "executed_revision": null,
+        "returned_summary_sha256": "4e9f97f0f987ce9b7dd2475c7fa52adac362260317f83a327a364f6aa919cb98"
+      }
+    },
+    {
+      "id": "formal-transformer-image-s42",
+      "order": 9,
+      "model": "Transformer",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "49.78%",
+        "validation_accuracy": "50.60%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 10000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "8c833619d413959c3a12c07f126ee22a0825d3536fc4d156903e875ebf231222"
+      }
+    },
+    {
+      "id": "formal-transformer-pathfinder-s42",
+      "order": 10,
+      "model": "Transformer",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "64.70%",
+        "validation_accuracy": "64.66%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 20000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "99850af48d6790f708a4aa04eef809baa523719d34c7b71d72f0cdf922cb22cd"
+      }
+    },
+    {
+      "id": "formal-mamba1-listops-s42",
+      "order": 11,
+      "model": "Mamba1",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "41.10%",
+        "validation_accuracy": "41.55%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 2000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "32933bd3d386e33d5acbe64259966501865fa047a77532c060d96f8d422b91e7"
+      }
+    },
+    {
+      "id": "formal-mamba1-text-s42",
+      "order": 12,
+      "model": "Mamba1",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "86.32%",
+        "validation_accuracy": "87.84%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 25000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "d8b5955fa24d80e4d92e2ea0cdc1e3ff9c08c5e47dc243bc6e731807f107ba6c"
+      }
+    },
+    {
+      "id": "formal-mamba1-retrieval-s42",
+      "order": 13,
+      "model": "Mamba1",
+      "family": "classical",
+      "dataset_id": "retrieval",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "84.34%",
+        "validation_accuracy": "84.87%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 1724",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "957c23da6a91afdb78f61eabc9a5ddb1a043969687950800c841504d1d6529f8"
+      }
+    },
+    {
+      "id": "formal-mamba1-image-s42",
+      "order": 14,
+      "model": "Mamba1",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "66.24%",
+        "validation_accuracy": "67.42%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 10000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "a7d61ebda04e1bcf72c2a0917f295222c9d84b56f5211c3f486542e51b83c40d"
+      }
+    },
+    {
+      "id": "formal-mamba1-pathfinder-s42",
+      "order": 15,
+      "model": "Mamba1",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "50.58%",
+        "validation_accuracy": "50.19%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 20000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "e3b03a32616b93f736ea86b39ecb209edb78a007804135ef137c65476e7b46d0"
+      }
+    },
+    {
+      "id": "formal-mega-listops-s42",
+      "order": 16,
+      "model": "MEGA",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "59.65%",
+        "validation_accuracy": "59.25%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 2000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "5fdd5112bcc407c0e1b527bc18f85c105cf6dda485cf5af4b599e4b67df6326a"
+      }
+    },
+    {
+      "id": "formal-mega-text-s42",
+      "order": 17,
+      "model": "MEGA",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "85.14%",
+        "validation_accuracy": "85.42%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 25000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "8cb7202e6948297480c4dcacae511b1ba8130c641fa31bbb8572de0f00cebfab"
+      }
+    },
+    {
+      "id": "formal-mega-image-s42",
+      "order": 18,
+      "model": "MEGA",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "70.65%",
+        "validation_accuracy": "69.92%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 10000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "81b4c72ba48d5cc8d45d83021dc7b43a77638156a1dff0e982fd93b8d49d9542"
+      }
+    },
+    {
+      "id": "formal-mega-pathfinder-s42",
+      "order": 19,
+      "model": "MEGA",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "50.58%",
+        "validation_accuracy": "50.19%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 20000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "94fa2482d2422d703f0c30c39799b6f3a27ce6c500bfe55d8bcce81e5c6cbe2a"
+      }
+    },
+    {
+      "id": "formal-s5-listops-s42",
+      "order": 20,
+      "model": "S5",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "45.45%",
+        "validation_accuracy": "46.35%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 2000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "ec3ed1d08becfee131dd0e514aee93e3f60ffe6f0822064ace23c0afcc0a1a72"
+      }
+    },
+    {
+      "id": "formal-s5-text-s42",
+      "order": 21,
+      "model": "S5",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "78.39%",
+        "validation_accuracy": "79.18%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 25000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "3b5040eda15a8a796eb2af31154f34cb4bac3d7ff130fac25a5768cd0e045049"
+      }
+    },
+    {
+      "id": "formal-s5-image-s42",
+      "order": 22,
+      "model": "S5",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "73.05%",
+        "validation_accuracy": "73.60%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 10000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "9f32256b50e11c25de61ad7c0dd895a5aadc134077f317087ca6786a4f33e117"
+      }
+    },
+    {
+      "id": "formal-s5-pathfinder-s42",
+      "order": 23,
+      "model": "S5",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "76.30%",
+        "validation_accuracy": "76.59%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 20000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "9f8613c63ec5ee1120c1a0a31dfb2fe13d58f9885260761637c973df8870cf07"
+      }
+    },
+    {
+      "id": "formal-s4d_minimal-listops-s42",
+      "order": 24,
+      "model": "S4D minimal",
+      "family": "classical",
+      "dataset_id": "listops",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "49.20%",
+        "validation_accuracy": "48.70%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 2000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "84b53c0d920dd35ee6b7747573fc01a8135d3395e5dc4596e6b34d1671f604c1"
+      }
+    },
+    {
+      "id": "formal-s4d_minimal-text-s42",
+      "order": 25,
+      "model": "S4D minimal",
+      "family": "classical",
+      "dataset_id": "text",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "78.84%",
+        "validation_accuracy": "80.20%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 25000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "ec9c0cfd8ba86a97258c06388cab844c43a25e7b38bf875a38b82f26b35c6f6b"
+      }
+    },
+    {
+      "id": "formal-s4d_minimal-retrieval-s42",
+      "order": 26,
+      "model": "S4D minimal",
+      "family": "classical",
+      "dataset_id": "retrieval",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "79.93%",
+        "validation_accuracy": "78.60%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 1724",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "5fe69d67acf260c103504fe9fa21bfeb107ddefac2a0f08fde2d4428c8e91bde"
+      }
+    },
+    {
+      "id": "formal-s4d_minimal-image-s42",
+      "order": 27,
+      "model": "S4D minimal",
+      "family": "classical",
+      "dataset_id": "image",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "78.24%",
+        "validation_accuracy": "78.36%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 10000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "6a214a2c999e6129eb8578984698b4750d11feb3d408ccaa34bf2c18afdf3851"
+      }
+    },
+    {
+      "id": "formal-s4d_minimal-pathfinder-s42",
+      "order": 28,
+      "model": "S4D minimal",
+      "family": "classical",
+      "dataset_id": "pathfinder",
+      "split": "test",
+      "objective": "sequence_classification",
+      "status": "formal_return_verified",
+      "metrics": {
+        "test_accuracy": "50.58%",
+        "validation_accuracy": "50.19%"
+      },
+      "seed_protocol": "seed 42 · 100 epochs · 测试样本 20000",
+      "evidence_tier": "formal_single_seed",
+      "claim_ceiling": "只描述相同协议、划分与种子下已回传的结果；无跨 seed 统计。",
+      "provenance": {
+        "source_ref": "docs/evidence/baseline-milestone.json",
+        "source_sha256": "a3312989e6ba18cd49fca16d8871ad363a71aa681b47cbca2736dfe35b1515b7",
+        "source_revision": "b07d98e17ad0f996dbd416b0f38e015df6af4f60",
+        "executed_revision": null,
+        "returned_summary_sha256": "33a6c4d4871bba8e348ef313a1ff507efb1a5cd62b1c206b53d0f4676baae0cc"
+      }
+    }
+  ],
+  "extensions": [
+    {
+      "id": "case-study",
+      "title": "Case Study",
+      "kind": "sample-trace",
+      "status": "unavailable",
+      "source_ref": "docs/case-study-plan.md",
+      "data": {
+        "reason_codes": [
+          "trace_incomplete",
+          "provenance_incomplete"
+        ],
+        "reason": "历史运行没有保存可取得的原样本、预测、内部表示与执行身份；不重建虚构轨迹。"
+      }
+    }
+  ],
+  "formal_baseline": {
+    "snapshot": "mamba-fused-formal-20261124T061405Z-b57105a1--04eea9863480",
+    "completed": 23,
+    "total": 25,
+    "unfinished": [
+      "mega-retrieval-s42",
+      "s5-retrieval-s42"
+    ],
+    "findings": [
+      "image（seed 42，有结果 5 个）：S4D minimal 78.24%，为组内已回传的最高测试准确率。",
+      "listops（seed 42，有结果 5 个）：MEGA 59.65%，为组内已回传的最高测试准确率。",
+      "pathfinder（seed 42，有结果 5 个）：S5 76.30%，为组内已回传的最高测试准确率。",
+      "retrieval（seed 42，有结果 3 个）：Mamba1 84.34%，为组内已回传的最高测试准确率。",
+      "text（seed 42，有结果 5 个）：Mamba1 86.32%，为组内已回传的最高测试准确率。"
+    ]
+  }
+}
